@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+</head>
+<body>
+
+<h2>Registrar usuario</h2>
+
+<input id="username" placeholder="Usuario"><br><br>
+<input id="password" type="password" placeholder="Contraseña"><br><br>
+
+<select id="role">
+    <option value="ADMIN">ADMIN</option>
+    <option value="USER">USER</option>
+</select><br><br>
+
+<button onclick="register()">Registrar</button>
+
+<script>
+async function register() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("role").value;
+
+    const url = `http://localhost:8080/auth/register?username=${username}&password=${password}&role=${role}`;
+
+    const response = await fetch(url, {
+        method: "POST"
+    });
+
+    if (!response.ok) {
+        alert("Error registrando usuario");
+        return;
+    }
+
+    alert("Usuario registrado!");
+}
+</script>
+
+</body>
+</html>
